@@ -66,7 +66,9 @@ const clienteRepository = {
         try {
             await conn.beginTransaction();
 
-            const [rows] = await conn.execute(`
+            const [rows] = await conn.execute
+            //vai juntar todos
+            (`
             SELECT 
                 clientes.*, 
                 telefones.telefone, 
@@ -75,6 +77,18 @@ const clienteRepository = {
             LEFT JOIN telefones ON clientes.id = telefones.clienteId   
             LEFT JOIN enderecos ON clientes.id = enderecos.idCliente
         `);
+
+        //PARA SELECIONAR APENAS ALGUNS das tabelas criadas
+        
+        
+        // SELECT c.Nome, c.CPF, e.Cidade, t.NumeroTel
+        // FROM clientes AS c
+        // INNER JOIN enderecos AS e
+        //         ON c.id = e.clienteId
+        // INNER JOIN telefones AS t
+        //         ON c.id = t.clienteId
+
+        
 
             await conn.commit();
             return rows;
